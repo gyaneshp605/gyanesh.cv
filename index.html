@@ -1,15 +1,202 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Gyanesh</title>
-  <style>
-    body { font-family: sans-serif; max-width: 600px; margin: 40px auto; padding: 0 20px; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gyanesh | Python Developer & Telegram Bot Maker</title>
+<meta name="description" content="Gyanesh is a Python developer who builds Telegram bots. Find his GitHub, Telegram channel and bots here.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚡</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500&family=Syne:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0e0418; --violet:#2a0a4d; --pink:#ff3d8b; --cyan:#3ee8ff;
+  --text:#f6efff; --muted:#bba8d9; --line:rgba(246,239,255,.16);
+  --display:'Syne','Arial Black',Impact,sans-serif;
+  --body:'DM Sans',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--ink);color:var(--text);font-family:var(--body);font-size:1.05rem;line-height:1.6;min-height:100vh;overflow-x:hidden}
+body.loading{overflow:hidden}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--cyan);outline-offset:4px}
+
+/* background */
+.bg{position:fixed;inset:0;z-index:-1;background:
+  radial-gradient(120% 80% at 80% 0%,var(--violet) 0%,transparent 60%),
+  linear-gradient(var(--ink),#080210);overflow:hidden}
+.bg::after{content:"";position:absolute;inset:0;
+  background-image:linear-gradient(var(--line) 1px,transparent 1px),linear-gradient(90deg,var(--line) 1px,transparent 1px);
+  background-size:64px 64px;opacity:.35;
+  mask-image:radial-gradient(70% 60% at 50% 30%,#000,transparent)}
+.bg i{position:absolute;border-radius:50%;filter:blur(90px);opacity:.55;animation:drift 22s ease-in-out infinite alternate}
+.bg i:nth-child(1){width:46vmax;height:46vmax;background:var(--pink);left:-14vmax;top:30vh;opacity:.32}
+.bg i:nth-child(2){width:38vmax;height:38vmax;background:var(--cyan);right:-12vmax;top:-10vmax;opacity:.22;animation-delay:-9s}
+@keyframes drift{to{transform:translate(6vmax,-5vmax) scale(1.12)}}
+
+/* intro */
+#intro{position:fixed;inset:0;z-index:50;background:#06010d;display:flex;align-items:center;padding:8vw;
+  transition:transform .9s cubic-bezier(.76,0,.24,1)}
+#intro.done{transform:translateY(-100%)}
+#term{font:500 clamp(1rem,3.4vw,1.5rem)/1.9 ui-monospace,Menlo,Consolas,monospace;color:var(--cyan);white-space:pre-wrap}
+#term b{color:var(--pink);font-weight:500}
+#term .cur{display:inline-block;width:.6em;height:1.1em;background:var(--pink);vertical-align:-.15em;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#skip{position:absolute;right:6vw;bottom:6vh;background:none;border:1px solid var(--line);color:var(--muted);
+  font:inherit;font-size:.9rem;padding:.5rem 1.1rem;border-radius:99px;cursor:pointer}
+#skip:hover{color:var(--text);border-color:var(--text)}
+
+/* layout */
+.wrap{max-width:1080px;margin:0 auto;padding:0 6vw}
+.hero{min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:14vh 0 8vh}
+h1{font-family:var(--display);font-weight:800;font-size:clamp(4.2rem,19vw,12rem);line-height:.88;letter-spacing:-.045em}
+.tag{margin-top:2.2rem;font-size:clamp(1.2rem,3vw,1.7rem);max-width:30ch;color:var(--text);line-height:1.35}
+.tag span{color:var(--muted)}
+.cta{margin-top:2.6rem;display:flex;flex-wrap:wrap;gap:.9rem}
+.btn{display:inline-block;text-decoration:none;font-weight:500;padding:.9rem 1.7rem;border-radius:99px;border:1.5px solid var(--text);transition:background .2s,color .2s,border-color .2s}
+.btn.main{background:var(--pink);border-color:var(--pink);color:#18020d}
+.btn.main:hover{background:var(--text);border-color:var(--text)}
+.btn:not(.main):hover{background:var(--text);color:var(--ink)}
+
+h2{font-family:var(--display);font-weight:800;font-size:clamp(2rem,6vw,3.4rem);letter-spacing:-.03em;line-height:1.05;margin-bottom:1.6rem}
+section{padding:9vh 0;border-top:1px solid var(--line)}
+.about p{max-width:60ch;color:var(--muted);margin-bottom:1rem}
+.about p strong{color:var(--text);font-weight:500}
+.facts{margin-top:2rem;display:flex;flex-wrap:wrap;gap:.7rem}
+.facts li{list-style:none;border:1px solid var(--line);border-radius:99px;padding:.4rem 1.1rem;font-size:.95rem;background:rgba(14,4,24,.5)}
+
+/* link rows */
+.links a{display:grid;grid-template-columns:minmax(7rem,12rem) 1fr;gap:.2rem 2rem;align-items:baseline;
+  padding:1.6rem 0;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:padding-left .25s}
+.links a::before{content:"";position:absolute;left:0;top:0;bottom:0;width:0;background:var(--pink);transition:width .25s}
+.links a:hover{padding-left:1.3rem}
+.links a:hover::before{width:5px}
+.links .name{font-family:var(--display);font-weight:700;font-size:clamp(1.3rem,3.4vw,1.9rem)}
+.links .handle{font-size:clamp(1.1rem,2.6vw,1.4rem);color:var(--cyan);word-break:break-word}
+.links .desc{grid-column:2;color:var(--muted);font-size:.98rem}
+
+.contact p{max-width:44ch;color:var(--muted);margin-bottom:2rem}
+footer{padding:4vh 0 6vh;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media(max-width:560px){
+  .links a{grid-template-columns:1fr}
+  .links .desc{grid-column:1}
+}
+@media(prefers-reduced-motion:reduce){
+  .bg i{animation:none}
+  html{scroll-behavior:auto}
+  #intro{display:none}
+}
+</style>
 </head>
-<body>
-  <h1>Hi, I'm Gyanesh</h1>
-  <p>Meri website jaldi aa rahi hai.</p>
+<body class="loading">
+
+<div id="intro" role="status" aria-label="Loading gyanesh.cv">
+  <pre id="term"></pre>
+  <button id="skip" type="button">Skip intro</button>
+</div>
+
+<div class="bg" aria-hidden="true"><i></i><i></i></div>
+
+<main class="wrap">
+  <header class="hero">
+    <h1>Gyanesh</h1>
+    <p class="tag">I write Python and build Telegram bots. <span>Class 12th+, learning by shipping.</span></p>
+    <div class="cta">
+      <a class="btn main" href="https://t.me/eataura" target="_blank" rel="noopener">Message me on Telegram</a>
+      <a class="btn" href="https://github.com/Iam-Toxicc" target="_blank" rel="noopener">See my GitHub</a>
+    </div>
+  </header>
+
+  <section class="about" id="about">
+    <h2>About me</h2>
+    <p>I'm Gyanesh, a developer who works mostly in <strong>Python</strong>. I make <strong>Telegram bots</strong> and keep all my code on GitHub.</p>
+    <p>My bots live under CrixBots, and I share updates and tools in my Telegram channel, ToxicTgStore.</p>
+    <ul class="facts">
+      <li>Python developer</li>
+      <li>Telegram bot maker</li>
+      <li>Class 12th+</li>
+      <li>Code on GitHub</li>
+    </ul>
+  </section>
+
+  <section class="links" id="find-me">
+    <h2>Find me here</h2>
+    <a href="https://github.com/Iam-Toxicc" target="_blank" rel="noopener">
+      <span class="name">GitHub</span><span class="handle">Iam-Toxicc</span>
+      <span class="desc">My code and projects.</span>
+    </a>
+    <a href="https://t.me/CrixBots" target="_blank" rel="noopener">
+      <span class="name">My bots</span><span class="handle">@CrixBots</span>
+      <span class="desc">All my Telegram bots in one place.</span>
+    </a>
+    <a href="https://t.me/ToxicTgStore" target="_blank" rel="noopener">
+      <span class="name">Channel</span><span class="handle">@ToxicTgStore</span>
+      <span class="desc">Updates and tools I share on Telegram.</span>
+    </a>
+    <a href="https://t.me/eataura" target="_blank" rel="noopener">
+      <span class="name">Telegram</span><span class="handle">@eataura</span>
+      <span class="desc">Message me directly.</span>
+    </a>
+  </section>
+
+  <section class="contact" id="contact">
+    <h2>Want a bot made?</h2>
+    <p>Tell me what you need on Telegram and I'll reply with what's possible.</p>
+    <a class="btn main" href="https://t.me/eataura" target="_blank" rel="noopener">Message @eataura</a>
+  </section>
+
+  <footer>© <span id="yr">2026</span> Gyanesh. gyanesh.cv</footer>
+</main>
+
+<script>
+(function(){
+  var intro=document.getElementById('intro'),term=document.getElementById('term'),body=document.body;
+  document.getElementById('yr').textContent=new Date().getFullYear();
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduce){body.classList.remove('loading');return}
+
+  var lines=[
+    '<b>$</b> boot gyanesh.cv',
+    'loading python ........ ok',
+    'loading telegram bots . ok',
+    'loading github ........ ok',
+    '<b>></b> welcome'
+  ];
+  var skipped=false,finished=false;
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  function finish(){
+    if(finished)return;finished=true;skipped=true;
+    intro.classList.add('done');body.classList.remove('loading');
+    setTimeout(function(){intro.style.display='none'},1000);
+  }
+  async function run(){
+    var out='';
+    for(var i=0;i<lines.length&&!skipped;i++){
+      var plain=lines[i].replace(/<[^>]+>/g,'');
+      var tagLen=lines[i].length-plain.length;
+      // print whole line char by char (tags kept intact by printing HTML prefix first)
+      var prefix=lines[i].match(/^<b>.<\/b>/);
+      var rest=prefix?lines[i].slice(prefix[0].length):lines[i];
+      var shown=prefix?prefix[0]:'';
+      for(var c=0;c<rest.length&&!skipped;c++){
+        shown+=rest[c];
+        term.innerHTML=out+shown+'<span class="cur"></span>';
+        await sleep(i===lines.length-1?60:22);
+      }
+      out+=shown+'\n';
+      term.innerHTML=out+'<span class="cur"></span>';
+      await sleep(200);
+    }
+    if(!skipped){await sleep(450);finish()}
+  }
+  document.getElementById('skip').addEventListener('click',finish);
+  intro.addEventListener('click',finish);
+  document.addEventListener('keydown',finish,{once:true});
+  run();
+})();
+</script>
 </body>
 </html>
